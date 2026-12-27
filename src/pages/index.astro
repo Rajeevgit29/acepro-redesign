@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Alloc from '../components/Alloc.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { products, people, offices, docs } from '../data/site.js';
+const [pms, fof, aif] = products;
+const founder = people[0];
+const text = {
+  'portfolio-management-services': 'We build and run a portfolio of listed Indian shares for you. The shares sit in your own demat account, and our portfolio manager makes the decisions.',
+  'fund-of-funds': 'We choose, weigh and monitor the mutual funds, so you hold one managed portfolio. No single fund can be more than 20% of it.',
+  'alternative-investment-fund': 'AcePro is the investment manager of Emerging Star Fund, registered with SEBI as a Category I AIF for small and medium enterprises. Its first scheme is coming soon.',
+};
+---
+<Base home talk={false} title="AcePro | Portfolio management in Mumbai, part of Sarthi Group" description="AcePro is a SEBI-registered portfolio manager in Mumbai. Portfolio Management Services, Fund of Funds and an Alternative Investment Fund, from ₹50 lakh.">
+  <section class="cross" data-cross>
+    <div class="stage">
+      <div class="sky" data-sky aria-hidden="true">
+        <Photo name="bridge-dusk" eager />
+        <Photo name="bridge-morning" eager class="am" />
+      </div>
+      <div class="shade" data-shade></div>
+      <div class="act a" data-a><div class="wrap">
+        <h1>Wealth managed for the long run</h1>
+        <p class="lead">AcePro is a SEBI-registered portfolio manager in Mumbai. We invest for individuals, families and companies, from ₹50 lakh.</p>
+        <div class="acts"><a class="btn light" href="#products">See our products</a><a class="link" href="/contact-us">Contact us</a></div>
+      </div>
+      <div class="wrap trio">{products.map((p) => <a href={`/${p.slug}`}><strong>{p.name}</strong><span>{p.line}</span></a>)}</div></div>
+      <div class="act b" data-b><div class="wrap">
+        <h2>Built on safety, liquidity and returns</h2>
+        <p class="lead">We are the asset management arm of Sarthi Group. Our aim is to grow our clients’ wealth while holding to those three basics.</p>
+        <a class="btn" href="/about-us">About us</a>
+      </div>
+      <div class="wrap"><dl class="facts">
+        <div><dt>Incorporated</dt><dd>2010</dd></div><div><dt>SEBI registered since</dt><dd>2015</dd></div><div><dt>Strategies</dt><dd>12</dd></div><div><dt>Minimum investment</dt><dd>₹50 lakh</dd></div>
+      </dl></div></div>
+    </div>
+  </section>
+
+  <div class="pans" id="products">
+    {products.map((p, i) => (
+      <section class={`pan p${i + 1}`}>
+        <div class="pan-t">
+          <h2>{p.name}</h2>
+          <p>{text[p.slug]}</p>
+          {p.strategies.length > 0 && <div class="pan-l">{p.strategies.map((s) => <a href={`/${p.slug}/${s.slug}`}>{s.name}</a>)}</div>}
+          <div class="acts"><a class={i === 2 ? 'btn' : 'btn light'} href={`/${p.slug}`}>{i === 2 ? 'About the fund' : `All about ${p.short}`}</a></div>
+        </div>
+        <div class="pan-p" data-drift><Photo name={p.photo} /></div>
+      </section>
+    ))}
+  </div>
+
+  <section class="al navy" data-al id="allocation">
+    <div class="wrap al-in">
+      <div>
+        <h2>How your money is allocated</h2>
+        <p>Every Fund of Funds strategy has fixed limits. The columns show the most it can hold in each type of fund.</p>
+        <div class="tabs">{fof.strategies.map((s, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-tab={i}>{s.name}<span>{s.horizon}</span></button>)}</div>
+      </div>
+      <div>
+        <Alloc bars={fof.strategies[0].bars} cap />
+        <p class="acts" style="margin-top:1.25rem"><a class="link" href={`/fund-of-funds/${fof.strategies[0].slug}`} data-more>Read about Core Equity</a></p>
+        <p class="note" style="color:#cfd8ea;margin-top:.9rem">Upper limits, not current holdings.</p>
+      </div>
+    </div>
+    <script type="application/json" data-json set:html={JSON.stringify(fof.strategies.map((s) => ({ n: s.name, u: `/fund-of-funds/${s.slug}`, b: s.bars })))} />
+  </section>
+
+  <section class="sec"><div class="wrap">
+    <div class="side even">
+      <figure class="portrait"><img src={`/img/${founder.id}.webp`} alt="Deepak Sharma" width="880" height="880" loading="lazy" /></figure>
+      <div>
+        <h2>Led by Deepak Sharma</h2>
+        <p class="lead">Founder and Group Managing Director of Sarthi Group, with almost 30 years in financial services.</p>
+        <p>He was previously Chief Operating Officer of IL&amp;FS Investsmart, where he was also Principal Officer of the portfolio management service.</p>
+        <div class="acts"><a class="btn" href="/founder">Meet the founder</a><a class="link" href="/advisory-board">See the advisory board</a></div>
+      </div>
+    </div>
+    <div class="trio-p">{people.slice(1).map((p) => <a href={`/advisory-board#${p.id}`}><span class="portrait" style="display:block"><img src={`/img/${p.id}.webp`} alt="" width="880" height="880" loading="lazy" /></span><strong>{p.name}</strong><span>{p.role}</span></a>)}</div>
+  </div></section>
+
+  <section class="medal navy" id="awards">
+    <img src="/img/award-medal.webp" alt="Framed gold medal and certificate: PMS Bazaar and CRISIL PMS Ratings FY 21-22, AcePro Large Cap, three stars" width="1800" height="994" loading="lazy" />
+    <div class="medal-t">
+      <h2>Three stars for AcePro Large Cap</h2>
+      <p class="lead">Awarded in the PMS Bazaar ratings for <span class="nb">FY 2021-22</span>, in the large cap category, with computation by CRISIL.</p>
+      <p><a class="btn light" href="/awards-accolades">See our awards</a></p>
+    </div>
+  </section>
+
+  <section class="sec mist"><div class="wrap side">
+    <div><h2>Investor’s corner</h2><p class="lead">Our filings, monthly complaints data and market review, all in the open.</p><p><a class="link" href="/investors-corner">Go to Investor’s corner</a></p></div>
+    <ul class="docs rows">
+      {docs.map(([a, b, h]) => <li><a href={h}><strong>{a}</strong><span>{b}</span></a></li>)}
+      <li><a href="/market-review"><strong>Market review</strong><span>December 2025</span></a></li>
+      <li><a href="/faqs"><strong>Frequently asked questions</strong><span>PMS, fees, safety and NRIs</span></a></li>
+    </ul>
+  </div></section>
+
+  <section class="reach" id="contact">
+    <Photo name="skyline-dusk" />
+    <div class="wrap side">
+      <div><h2>Contact us</h2><p class="lead">Tell us what you want your money to do. We will talk through the options with you.</p>
+        <div class="off">{offices.map((o) => <div><h3>{o.city}</h3><address>{o.lines.join(', ')}</address><p>{o.phones.map(([l, t], i) => <>{i > 0 && ' or '}<a href={`tel:${t}`}>{l}</a></>)}</p></div>)}
+          <div><h3>Email</h3><p><a href="mailto:support@acepro.in">support@acepro.in</a></p></div></div>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</Base>
+<script src="../scripts/home.js"></script>

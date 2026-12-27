@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import { people } from '../data/site.js';
+const p = people[0];
+---
+<Base title="Founder, Deepak Sharma | AcePro" description="Deepak Sharma is the founder of AcePro and Group Managing Director of Sarthi Group, with almost 30 years in financial services.">
+  <Head photo="skyline-day" pos="50% 78%" title="Deepak Sharma" lead="Founder of AcePro, and Founder and Group Managing Director of Sarthi Group." crumbs={[['Our team', '/advisory-board']]} />
+  <section class="sec"><div class="wrap"><article class="person">
+    <figure class="portrait"><img src={`/img/${p.id}.webp`} alt="Deepak Sharma" width="880" height="880" /></figure>
+    <div><h2>Almost 30 years in financial services</h2><p>{p.quals}</p><div class="bio lead">{p.bio.map((b) => <p>{b}</p>)}</div></div>
+  </article></div></section>
+  <section class="sec mist"><div class="wrap">
+    <dl class="facts"><div><dt>Now</dt><dd>Group Managing Director, Sarthi Group</dd></div><div><dt>Before</dt><dd>Chief Operating Officer, IL&amp;FS Investsmart</dd></div><div><dt>Portfolio management</dt><dd>Principal Officer, IL&amp;FS Investsmart PMS</dd></div><div><dt>Recognised by</dt><dd>CNBC, BSE and Rotary</dd></div></dl>
+    <p style="margin-top:2rem"><a class="btn" href="/advisory-board">Meet the advisory board</a></p>
+  </div></section>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import { firm } from '../data/site.js';
+---
+<Base title="Grievance redressal | AcePro" description="How to raise a complaint with AcePro, how long it takes, and how to go to SEBI.">
+  <Head photo="skyline-dusk" pos="50% 60%" title="Grievance redressal" lead="If something has gone wrong, here is who to tell and what happens next." crumbs={[['Investor’s corner', '/investors-corner']]} />
+  <section class="sec"><div class="wrap side"><h2>How a complaint is handled</h2><ol class="steps">
+    <li><div><h3>Write to us</h3><p>Email <a href={`mailto:${firm.email}`}>{firm.email}</a> or <a href={`mailto:${firm.investorEmail}`}>{firm.investorEmail}</a>, or write to the Investor Relation Officer at our Mumbai office. We acknowledge your email within 2 working days.</p></div></li>
+    <li><div><h3>Compliance takes over</h3><p>Every complaint goes to the Compliance Department as soon as it arrives. If a lapse in procedure caused the problem, we correct it.</p></div></li>
+    <li><div><h3>We resolve it</h3><p>Complaints are generally resolved within 30 days. Any that take longer go to senior management.</p></div></li>
+  </ol></div></section>
+  <section class="sec mist"><div class="wrap side"><h2>Go to SEBI</h2><div class="prose"><p class="lead">You can complain to SEBI at any point through SCORES, its online complaints system, or use SMART ODR to resolve a dispute online.</p><div class="acts"><a class="btn" href="https://scores.sebi.gov.in">Open SEBI SCORES</a><a class="link" href="https://smartodr.in/login">Open SMART ODR</a></div></div></div></section>
+</Base>

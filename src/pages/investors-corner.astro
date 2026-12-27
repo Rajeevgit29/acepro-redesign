@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import { firm, docs } from '../data/site.js';
+const months = ['July 2026', 'August 2026', 'September 2026', 'October 2026', 'November 2026'];
+---
+<Base title="Investor’s corner | AcePro" description="AcePro’s Disclosure Document, Investor Charter, monthly complaints data and market review.">
+  <Head photo="sealink-night" title="Investor’s corner" lead="Documents, complaints data and everything you need as a client.">
+    <div class="acts"><a class="btn light" href={firm.login}>Client login</a></div>
+  </Head>
+  <section class="sec"><div class="wrap side"><h2>Documents</h2><ul class="docs rows">{docs.map(([a, b, h]) => <li><a href={h}><strong>{a}</strong><span>{b}</span></a></li>)}<li><a href="/market-review"><strong>Market review</strong><span>December 2025</span></a></li></ul></div></section>
+  <section class="sec mist" id="complaints"><div class="wrap side"><div><h2>Complaints data</h2><p>For the month ending November 2026. Updated every month.</p></div>
+    <div class="tbl num"><table><thead><tr><th scope="col">Month</th><th scope="col">Received</th><th scope="col">Resolved</th><th scope="col">Pending</th></tr></thead><tbody>{months.map((m) => <tr><th scope="row">{m}</th><td>Nil</td><td>Nil</td><td>Nil</td></tr>)}</tbody></table></div></div></section>
+  <section class="sec" id="pay"><div class="wrap side"><div><h2>Pay in by UPI</h2><p>For existing clients. Scan the code for your strategy, and check that the name on your screen is AcePro before you pay.</p></div>
+    <div class="upi"><figure><img src="/img/upi-largecap.png" alt="UPI code for AcePro Large Cap" width="370" height="438" loading="lazy" /><figcaption>acepro.largecap.pms@validibl</figcaption></figure><figure><img src="/img/upi-galaxy.png" alt="UPI code for AcePro Galaxy" width="448" height="440" loading="lazy" /><figcaption>acepro.galaxy.pms@validibl</figcaption></figure></div></div></section>
+  <section class="sec mist"><div class="wrap side"><h2>Need to raise something?</h2><div class="prose"><p class="lead">Write to <a href={`mailto:${firm.investorEmail}`}>{firm.investorEmail}</a>. We acknowledge every complaint within 2 working days.</p><p><a class="link" href="/grievance-redressal">See how complaints are handled</a></p></div></div></section>
+</Base>

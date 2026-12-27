@@ -1,0 +1,17 @@
+---
+// Columns are windows onto one photo of the city at night. Height = the most the strategy may hold.
+const { bars, cap = false } = Astro.props;
+const gap = 4, n = bars.length, room = cap ? 78 : 100, w = Math.min(cap ? 23.4 : 30, (room - gap * (n - 1)) / n); // the 20% label sits in the space on the right
+---
+<figure class="alloc" data-alloc>
+  <div class="plot">
+    {cap && <span class="cap"><b>20% limit on any one fund</b></span>}
+    {bars.map(([l, v, t], i) => (
+      <div class="col" style={`--x:${i * (w + gap)};--w:${w};--h:${v}`}>
+        <span class="win"><img src="/img/city-lights.webp" alt="" loading="lazy" /></span>
+        <span class="val">{t ?? `${v}%`}</span>
+      </div>
+    ))}
+  </div>
+  <div class="names">{bars.map(([l], i) => <span style={`--x:${i * (w + gap)};--w:${w}`}>{l}</span>)}</div>
+</figure>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { offices, firm } from '../data/site.js';
+---
+<Base talk={false} title="Contact us | AcePro" description="Call, email or visit AcePro in Mumbai and New Delhi.">
+  <section class="reach full" data-head><Photo name="sealink-night" eager class="head-p" />
+    <div class="wrap side"><div><h1>Contact us</h1><p class="lead">Tell us what you want your money to do. We will talk through the options with you.</p>
+      <div class="off"><div><h3>Call</h3><p>{offices.map((o) => <><a href={`tel:${o.phones[0][1]}`}>{o.phones[0][0]}</a> in {o.city}<br /></>)}</p></div><div><h3>Email</h3><p><a href={`mailto:${firm.email}`}>{firm.email}</a></p></div></div></div>
+      <ContactForm /></div>
+  </section>
+  <section class="sec"><div class="wrap side"><h2>Our offices</h2><div class="pair">{offices.map((o) => <div><h3>{o.city}</h3>{o.note && <p class="note">{o.note}</p>}<address style="margin:.8rem 0">{o.lines.map((l) => <>{l}<br /></>)}</address><p>Phone {o.phones.map(([l, t], i) => <>{i > 0 && ' or '}<a href={`tel:${t}`}>{l}</a></>)}<br />Fax {o.fax}</p><p style="margin-top:.8rem"><a class="link" href={o.map}>Get directions</a></p></div>)}</div></div></section>
+  <section class="sec mist"><div class="wrap side"><h2>Already a client?</h2><div class="prose"><p class="lead">See your portfolio online, or tell us if something is not right.</p><div class="acts"><a class="btn" href={firm.login}>Client login</a><a class="link" href="/grievance-redressal">Raise a complaint</a></div></div></div></section>
+</Base>

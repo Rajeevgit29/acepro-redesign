@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+const groups = [
+  ['About PMS', [
+    ['What is PMS?', ['Portfolio Management Services are customised investment solutions that help you reach your financial goals. The portfolio manager studies your objectives, expected return and risk, and invests through a strategy that fits. Portfolio managers are registered with and regulated by SEBI.']],
+    ['What types of service are there?', ['Discretionary: the portfolio manager decides what to buy and sell, and when.', 'Non-discretionary: the manager suggests ideas, you decide, and the manager places the trades.', 'Advisory: the manager suggests ideas. You decide and place the trades yourself.']],
+    ['What are the benefits?', ['An institutional process, matched to your own circumstances. Diversification that can help reduce volatility. And direct ownership of the securities in your portfolio.']],
+    ['Who can offer PMS?', ['Only entities with a specific SEBI registration for portfolio management.']],
+  ]],
+  ['Investing with us', [
+    ['Who can invest?', ['Individuals, Hindu Undivided Families, companies and, subject to certain conditions, non-resident Indians.']],
+    ['What is the minimum?', ['₹50 lakh, as set by SEBI. You can bring fresh money, or an existing portfolio with a market value of ₹50 lakh or more.']],
+    ['Where will my money be invested?', ['In shares of companies listed on recognised Indian stock exchanges, and in debt securities. Fund of Funds strategies invest in mutual funds.']],
+    ['Do you trade intraday or in derivatives?', ['No. We do not use client money for intraday trading, or for futures and options.']],
+    ['Will I have control over my portfolio?', ['You can tell us about specific needs, such as sectors to avoid, and the fund manager will keep them in mind. The final decision on investments is the portfolio manager’s.']],
+    ['How long should I stay invested?', ['There is no fixed lock-in, though each strategy has a suggested horizon. We advise at least 5 years to get the benefit of long-term investing.']],
+    ['How do I sign up?', ['Email support@acepro.in or call 022-26528671, and our team will get in touch.']],
+  ]],
+  ['Safety, returns and fees', [
+    ['Will the investments be in my name?', ['Yes. A demat account is opened in your name and all investments are held there. Income from them is credited to your own bank account. The portfolio manager operates the demat account under a power of attorney.']],
+    ['How safe are my securities?', ['Ownership always rests with you. AcePro is registered with SEBI as a portfolio manager (INP000004854) and reports to it regularly. Orbis Financial Corporation is the custodian, and a depository participant of NSDL.']],
+    ['What return can I expect?', ['SEBI does not allow a portfolio manager to guarantee any return, and we do not. The value of your portfolio can go down as well as up.']],
+    ['What are the risks?', ['All investments carry market risk, including the loss of some of your capital. Small and mid-sized companies usually carry more risk than large ones. Past performance does not indicate future performance.']],
+    ['How do I see the value of my portfolio?', ['Log in with your username and password to see your statements. You also receive a performance report every 3 months.']],
+    ['How are fees charged?', ['As set out in your agreement with us. Fees may be payable monthly, quarterly or yearly.']],
+  ]],
+  ['Non-resident Indians', [
+    ['Can NRIs and PIOs invest in Indian shares?', ['Yes, through the Portfolio Investment Scheme, on a repatriation or non-repatriation basis. Persons of Indian Origin are treated as NRIs, so the same conditions apply.']],
+    ['How do I start as an NRI?', ['Approach the designated branch of an authorised dealer bank to route your transactions. You will need a bank account and demat account there, and a trading account with a registered stock broker.']],
+    ['How do I pay for shares?', ['On a repatriation basis, by inward remittance or from your NRE account. On a non-repatriation basis, you can also use your NRO account.']],
+    ['Where are the proceeds credited?', ['Sale proceeds and dividends, net of taxes, go to your NRE account if you invested on a repatriation basis, or to your NRO account if not.']],
+  ]],
+];
+---
+<Base title="Frequently asked questions | AcePro" description="Answers about PMS, who can invest, safety, returns, fees and investing as a non-resident Indian.">
+  <Head photo="coastal-road" title="Frequently asked questions" lead="Straight answers on how portfolio management works with AcePro." crumbs={[['Investor’s corner', '/investors-corner']]} />
+  {groups.map(([h, qs], i) => <section class:list={['sec', { mist: i % 2 }]}><div class="wrap side"><h2>{h}</h2><div>{qs.map(([q, a]) => <details><summary>{q}</summary><div>{a.map((t) => <p>{t}</p>)}</div></details>)}</div></div></section>)}
+</Base>

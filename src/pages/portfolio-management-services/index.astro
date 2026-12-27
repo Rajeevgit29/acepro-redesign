@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { products } from '../../data/site.js';
+const p = products[0];
+---
+<Base title="Portfolio Management Services | AcePro" description="Six equity strategies from AcePro, from ₹50 lakh. Shares are held in your own demat account.">
+  <Head photo="cables" title="Portfolio Management Services" lead="A portfolio of listed Indian shares, built around your goals and held in your own name." crumbs={[['Our products', '/#products']]} />
+  <section class="sec"><div class="wrap side">
+    <h2>A portfolio run for you, not a pooled fund</h2>
+    <div class="prose lead"><p>We study what you want from your money, how much risk you accept and how long you can stay invested. Then we invest through the strategy that fits.</p><p>Portfolio managers are regulated by the Securities and Exchange Board of India. AcePro has been registered since 2015.</p></div>
+  </div></section>
+  <section class="sec mist" id="strategies"><div class="wrap">
+    <h2>Six strategies</h2>
+    <div class="rows" style="margin-top:2.25rem">{p.strategies.map((s) => <a class="srow" href={`/${p.slug}/${s.slug}`}><strong>{s.name}</strong><span>{s.line}</span><span>{s.horizon}</span><span>{s.risk ? `${s.risk} risk` : 'High growth approach'}</span></a>)}</div>
+  </div></section>
+  <section class="sec"><div class="wrap side">
+    <h2>How the service works</h2>
+    <dl class="pair">
+      <div><dt>Minimum investment</dt><dd>₹50 lakh, as set by SEBI. You can bring money, or existing shares worth that much.</dd></div>
+      <div><dt>How you pay in</dt><dd>Fund transfer, cheque or stock transfer.</dd></div>
+      <div><dt>Realignment</dt><dd>Strategies are realigned once a quarter.</dd></div>
+      <div><dt>Reports</dt><dd>Web access to your portfolio, and a performance report every three months.</dd></div>
+      <div><dt>Your say</dt><dd>You can ask us to avoid particular sectors. Investment decisions stay with the portfolio manager.</dd></div>
+      <div><dt>Trading</dt><dd>No intraday trading, futures or options with client money.</dd></div>
+      <div><dt>Fees</dt><dd>A management fee of up to 2.5% a year. A performance fee may apply above an agreed hurdle. Your agreement sets the exact terms.</dd></div>
+      <div><dt>Leaving</dt><dd>There is no lock-in. An exit charge of up to 2% may apply within 18 months of opening the account.</dd></div>
+    </dl>
+  </div></section>
+</Base>

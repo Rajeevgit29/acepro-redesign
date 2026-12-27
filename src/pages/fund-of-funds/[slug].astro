@@ -1,0 +1,8 @@
+---
+import Strategy from '../../components/Strategy.astro';
+import { products } from '../../data/site.js';
+export const getStaticPaths = () => products[1].strategies.map((s) => ({ params: { slug: s.slug } }));
+const product = products[1];
+const s = product.strategies.find((x) => x.slug === Astro.params.slug);
+---
+<Strategy product={product} s={s} />

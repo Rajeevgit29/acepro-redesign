@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from './Head.astro';
+import Alloc from './Alloc.astro';
+const { product: p, s } = Astro.props;
+const i = p.strategies.indexOf(s), rest = p.strategies.filter((x) => x !== s);
+const isFof = p.short === 'FOF';
+---
+<Base title={`${s.name} strategy, ${p.name} | AcePro`} description={`${s.objective} Limits, benchmark and who it suits.`}>
+  <Head photo={p.photo} title={s.name} lead={s.objective} crumbs={[['Our products', '/#products'], [p.name, `/${p.slug}`]]} />
+  <section class="sec"><div class="wrap">
+    <dl class="facts">
+      <div><dt>Holds</dt><dd>{s.holds}</dd></div><div><dt>Suggested horizon</dt><dd>{s.horizon}</dd></div>{s.risk && <div><dt>Risk appetite</dt><dd>{s.risk}</dd></div>}<div><dt>Benchmark</dt><dd>{s.benchmark}</dd></div><div><dt>Minimum investment</dt><dd>₹50 lakh</dd></div>
+    </dl>
+    <div class="side" style="margin-top:clamp(3rem,6vw,5.5rem)"><h2>How we invest</h2><div class="prose lead">{s.approach.map((t) => <p>{t}</p>)}</div></div>
+  </div></section>
+  <section class="sec navy"><div class="wrap side">
+    <div><h2>Allocation limits</h2><p class="lead">The most this strategy can hold in each. Actual holdings are usually lower and change over time.</p>{isFof && <p>No single mutual fund can be more than 20% of the portfolio.</p>}</div>
+    <Alloc bars={s.bars} cap={isFof} />
+  </div></section>
+  {s.award && <section class="sec"><div class="wrap side even"><img src="/img/award-ceremony.webp" alt="AcePro receiving the PMS Bazaar award for Large Cap at the PMS and AIF 5.0 summit" width="1800" height="1012" loading="lazy" /><div><h2>Rated three stars</h2><p class="lead">AcePro Large Cap received three stars in the PMS Bazaar ratings for <span class="nb">FY 2021-22</span>, with computation by CRISIL.</p><p><a class="link" href="/awards-accolades">See our awards</a></p></div></div></section>}
+  <section class="sec mist"><div class="wrap">
+    <h2>Other {p.short} strategies</h2>
+    <div class="rows" style="margin-top:2.25rem">{rest.map((r) => <a class="srow" href={`/${p.slug}/${r.slug}`}><strong>{r.name}</strong><span>{r.line}</span><span>{r.horizon}</span><span>{r.risk ? `${r.risk} risk` : ''}</span></a>)}</div>
+  </div></section>
+</Base>

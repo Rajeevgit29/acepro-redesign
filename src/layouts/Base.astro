@@ -1,0 +1,104 @@
+---
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/mona-sans/wght.css';
+import '../styles/site.css';
+import { firm, offices, products, footNav } from '../data/site.js';
+const { title, description, home = false, talk = true } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const cur = (h) => (path === h ? 'page' : undefined);
+const within = (hs) => hs.some((h) => path.startsWith(h));
+const org = {
+  '@context': 'https://schema.org', '@type': 'FinancialService', name: firm.legal, alternateName: 'AcePro',
+  url: 'https://www.acepro.in', email: firm.email, telephone: '+91-22-26528671', foundingDate: '2010-06-15',
+  address: { '@type': 'PostalAddress', streetAddress: '401, 4th Floor, Manek Plaza, 167 Vidyanagari Marg, Kalina, Santacruz (East)', addressLocality: 'Mumbai', postalCode: '400098', addressCountry: 'IN' },
+};
+const team = [['Founder', '/founder'], ['Advisory board', '/advisory-board']];
+const inv = [['Investor’s corner', '/investors-corner'], ['Market review', '/market-review'], ['FAQs', '/faqs'], ['Grievance redressal', '/grievance-redressal'], ['Privacy policy', '/privacy-policy']];
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#0f1c44" />
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  </head>
+  <body class:list={{ home }}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top" data-top>
+      <div class="wrap top-in">
+        <a class="plate" href="/"><img src="/img/logo.svg" alt="AcePro, a Sarthi Group enterprise. Home" width="154" height="50" /></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
+        <nav id="nav" class="nav" aria-label="Main">
+          <ul class="nav-l">
+            <li><a href="/about-us" aria-current={cur('/about-us')}>About us</a></li>
+            <li class="has" data-drop>
+              <button type="button" aria-expanded="false" class:list={{ here: within(['/founder', '/advisory-board']) }}>Our team</button>
+              <div class="drop"><ul>{team.map(([l, h]) => <li><a href={h} aria-current={cur(h)}>{l}</a></li>)}</ul></div>
+            </li>
+            <li class="has wide" data-drop>
+              <button type="button" aria-expanded="false" class:list={{ here: within(products.map((p) => '/' + p.slug)) }}>Our products</button>
+              <div class="drop mega"><div class="wrap mega-in">
+                {products.map((p) => (
+                  <div class="mega-c">
+                    <a class="mega-h" href={`/${p.slug}`} aria-current={cur('/' + p.slug)}>
+                      <span class="mega-p"><img src={`/img/${p.photo}-m.webp`} alt="" loading="lazy" /></span>
+                      <strong>{p.name}</strong><span>{p.line}</span>
+                    </a>
+                    {p.strategies.length > 0
+                      ? <ul>{p.strategies.map((s) => <li><a href={`/${p.slug}/${s.slug}`} aria-current={cur(`/${p.slug}/${s.slug}`)}>{s.name}</a></li>)}</ul>
+                      : <p>Emerging Star Fund. The first scheme is coming soon.</p>}
+                  </div>
+                ))}
+              </div></div>
+            </li>
+            <li class="has" data-drop>
+              <button type="button" aria-expanded="false" class:list={{ here: within(inv.map((i) => i[1])) }}>Investors</button>
+              <div class="drop"><ul>{inv.map(([l, h]) => <li><a href={h} aria-current={cur(h)}>{l}</a></li>)}</ul></div>
+            </li>
+            <li><a href="/awards-accolades" aria-current={cur('/awards-accolades')}>Awards</a></li>
+          </ul>
+          <div class="nav-r">
+            <a href={firm.login}>Client login</a>
+            <a class="btn" href="/contact-us" aria-current={cur('/contact-us')}>Contact us</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="foot">
+      {talk && (
+        <div class="wrap talk">
+          <h2>Speak to our team</h2>
+          <p>Call <a href="tel:+912226528671">022-26528671</a> or write to <a href={`mailto:${firm.email}`}>{firm.email}</a>. We will talk through what you need and which strategy fits.</p>
+          <a class="btn light" href="/contact-us">Contact us</a>
+        </div>
+      )}
+      <div class="wrap foot-g">
+        <div class="foot-id">
+          <img src="/img/logo.svg" alt="" width="154" height="50" loading="lazy" />
+          <p>{firm.legal}<br />SEBI-registered Portfolio Manager<br />{firm.sebi}</p>
+          {offices.map((o) => <address><strong>{o.city}</strong><br />{o.lines.map((l) => <>{l}<br /></>)}<a href={`tel:${o.phones[0][1]}`}>{o.phones[0][0]}</a></address>)}
+        </div>
+        {footNav.map(([h, ls]) => <div><h3>{h}</h3><ul>{ls.map(([l, u]) => <li><a href={u}>{l}</a></li>)}</ul></div>)}
+        <div><h3>Useful links</h3><ul>
+          <li><a href="https://www.sebi.gov.in">SEBI</a></li><li><a href="https://scores.sebi.gov.in">SEBI SCORES</a></li><li><a href="https://smartodr.in/login">SMART ODR</a></li><li><a href="https://www.nseindia.com">NSE</a></li><li><a href="https://www.bseindia.com">BSE</a></li><li><a href="https://www.sarthi.in">Sarthi Group</a></li>
+        </ul></div>
+      </div>
+      <div class="wrap foot-b">
+        <p>You can open an account with us directly, without a distributor. Only statutory charges apply when you join.</p>
+        <p>Investments in securities and mutual funds are subject to market risks, including loss of capital. Past performance does not indicate future results. No portfolio manager can guarantee returns. If anyone promises you returns in AcePro’s name, write to <a href={`mailto:${firm.investorEmail}`}>{firm.investorEmail}</a>. Please read the <a href="/docs/disclosure-document-2025-08-21.pdf">Disclosure Document</a> before investing.</p>
+        <p>© 2026 {firm.legal}</p>
+      </div>
+    </footer>
+    <script src="../scripts/site.js"></script>
+  </body>
+</html>

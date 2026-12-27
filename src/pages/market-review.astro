@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+const idx = [['Sensex','85,707','85,221','-0.57%'],['Nifty 50','26,203','26,130','-0.28%'],['Dow Jones','47,716','48,063','0.73%'],['Nasdaq','23,366','23,242','-0.53%'],['S&P 500','6,849','6,846','-0.05%'],['DAX','23,837','24,490','2.74%'],['FTSE 100','9,721','9,931','2.17%'],['Nikkei','50,254','50,339','0.17%'],['Hang Seng','25,859','25,631','-0.88%'],['Shanghai Composite','3,889','3,969','2.06%']];
+const macro = [['Consumer inflation, December','1.33%','0.71%'],['Manufacturing PMI, December','55.0','56.6'],['Services PMI, December','57.8','59.8'],['RBI repo rate','5.25%','5.50%'],['FY26 GDP growth, advance estimate','7.40%','6.50%']];
+---
+<Base title="Market review, December 2025 | AcePro" description="AcePro’s review of Indian and global markets for December 2025.">
+  <Head photo="skyline-day" pos="50% 78%" title="Market review, December 2025" lead="Europe rose, the US and Asia were uneven, and Indian shares traded in a narrow range." crumbs={[['Investor’s corner', '/investors-corner']]}><div class="acts"><a class="btn light" href="/docs/market-review-2025-12.pdf">Read the original (PDF)</a></div></Head>
+  <section class="sec"><div class="wrap side"><h2>India</h2><div><div class="prose lead"><p>The Reserve Bank cut the repo rate by 0.25 points to 5.25% on 5 December. Retail inflation rose to a three-month high of 1.33%, still well below the 4% target.</p><p>Foreign investors were net sellers of shares, and domestic institutions more than made up for it. Possible US tariffs kept investors cautious.</p></div>
+    <div class="tbl num" style="margin-top:2rem"><table><thead><tr><th scope="col">India</th><th scope="col">Latest</th><th scope="col">Previous</th></tr></thead><tbody>{macro.map(([a, ...r]) => <tr><th scope="row">{a}</th>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table></div></div></div></section>
+  <section class="sec mist"><div class="wrap side"><h2>Markets in the month</h2><div class="tbl num"><table><thead><tr><th scope="col">Index</th><th scope="col">30 Nov</th><th scope="col">31 Dec</th><th scope="col">Change</th></tr></thead><tbody>{idx.map(([a, ...r]) => <tr><th scope="row">{a}</th>{r.map((c) => <td>{c.replace('-', '−')}</td>)}</tr>)}</tbody></table></div></div></section>
+  <section class="sec"><div class="wrap"><p class="note">For information only. This is not an opinion or advice to buy or sell any security.</p></div></section>
+</Base>

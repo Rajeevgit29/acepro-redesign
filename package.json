@@ -1,0 +1,17 @@
+{
+  "name": "acepro-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4960",
+    "build": "astro build",
+    "preview": "astro preview --port 4960",
+    "pages": "astro build --outDir dist-pages && node scripts/pages.mjs dist-pages acepro-redesign"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^6.0.1",
+    "@fontsource-variable/source-serif-4": "^6.0.1",
+    "astro": "^7.5.3",
+    "lenis": "^1.3.32"
+  }
+}

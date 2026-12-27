@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import { people } from '../data/site.js';
+---
+<Base title="Advisory board | AcePro" description="Meet AcePro’s advisory board: Deepak Sharma, Sachin Shridhar, Vineet Sharma and Rajesh Kumar.">
+  <Head photo="towers" pos="50% 62%" title="Advisory board" lead="Experience from banking, the police service, shipping and research, brought to one table." />
+  <section class="sec"><div class="wrap">{people.map((p) => (
+    <article class="person" id={p.id}><figure class="portrait"><img src={`/img/${p.id}.webp`} alt={p.name} width="880" height="880" loading="lazy" /></figure>
+      <div><h2>{p.name}</h2><p>{p.role}. {p.quals}</p><div class="bio">{p.bio.map((b) => <p>{b}</p>)}</div></div></article>
+  ))}</div></section>
+</Base>

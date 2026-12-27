@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Head from '../../components/Head.astro';
+import { products } from '../../data/site.js';
+const p = products[1];
+---
+<Base title="Fund of Funds | AcePro" description="Six AcePro strategies that invest in mutual funds, from short term debt to high growth equity. Limits, horizon and process.">
+  <Head photo="coastal-road" title="Fund of Funds" lead="Many mutual funds, brought together and run as one portfolio." crumbs={[['Our products', '/#products']]}>
+    <div class="acts"><a class="btn light" href="/docs/fund-of-funds-presentation.pdf">Read the presentation (PDF)</a></div>
+  </Head>
+  <section class="sec"><div class="wrap side">
+    <h2>More than 2,500 schemes. One portfolio.</h2>
+    <div class="prose lead"><p>A Fund of Funds invests in other mutual funds instead of buying shares or bonds itself. That gives you a wider range of securities, sectors and managers, and less reliance on any one fund.</p><p>We do the shortlisting, tracking and switching. You see one consolidated portfolio.</p></div>
+  </div></section>
+  <section class="sec mist" id="strategies"><div class="wrap">
+    <h2>Six strategies</h2>
+    <div class="rows" style="margin-top:2.25rem">{p.strategies.map((s) => <a class="srow" href={`/${p.slug}/${s.slug}`}><strong>{s.name}</strong><span>{s.line}</span><span>{s.horizon}</span><span>{s.holds}</span></a>)}</div>
+  </div></section>
+  <section class="sec navy"><div class="wrap">
+    <h2>What each strategy can hold</h2>
+    <div class="tbl on-navy" style="margin-top:2rem" tabindex="0" role="region" aria-label="Allocation limits"><table><thead><tr><th scope="col">Strategy</th><th scope="col">Upper limits</th><th scope="col">Benchmark</th></tr></thead><tbody>{p.strategies.map((s) => <tr><th scope="row">{s.name}</th><td>{s.bars.map(([l, v]) => <div>{l}, up to {v}%</div>)}</td><td>{s.benchmark}</td></tr>)}</tbody></table></div>
+    <p class="note" style="color:#cfd8ea;margin-top:1.5rem">No single mutual fund can be more than 20% of any of these portfolios.</p>
+  </div></section>
+  <section class="sec" id="process"><div class="wrap side">
+    <div><h2>How a fund earns its place</h2><p class="lead">Every fund goes through the same four stages, and stays under review for as long as you hold it.</p></div>
+    <ol class="steps">
+      <li><div><h3>Identify</h3><p>We screen on numbers first: rolling returns over five periods, return for the risk taken, how concentrated the fund is, and the outlook for its sectors.</p></div></li>
+      <li><div><h3>Validate</h3><p>Then we look at the people: the stability of the fund house, whether its philosophy is clear and repeatable, and how the manager has done across full market cycles.</p></div></li>
+      <li><div><h3>Allocate</h3><p>Each measure is weighted and combined into one score from 1 to 10. Weights follow the strategy you choose, with a 20% limit on any one fund.</p></div></li>
+      <li><div><h3>Hold and monitor</h3><p>We test each fund again on the same measures, track manager changes, and replace funds that fall short.</p></div></li>
+    </ol>
+  </div></section>
+  <section class="sec mist"><div class="wrap side">
+    <h2>Service and risks</h2>
+    <dl class="pair">
+      <div><dt>Minimum investment</dt><dd>₹50 lakh.</dd></div>
+      <div><dt>How you pay in</dt><dd>Fund transfer, cheque or stock transfer.</dd></div>
+      <div><dt>Realignment</dt><dd>At the fund manager’s discretion.</dd></div>
+      <div><dt>Reports</dt><dd>Web access to your portfolio.</dd></div>
+      <div><dt>Market risk</dt><dd>Equity funds can fall sharply, and you can lose capital. Mid and small cap funds usually move more.</dd></div>
+      <div><dt>Interest rate and credit risk</dt><dd>Debt funds generally lose value when rates rise. A bond issuer may also fail to pay on time.</dd></div>
+    </dl>
+  </div></section>
+</Base>

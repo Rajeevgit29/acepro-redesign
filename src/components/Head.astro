@@ -1,0 +1,13 @@
+---
+import Photo from './Photo.astro';
+const { photo, title, lead, crumbs = [], pos = '50% 50%' } = Astro.props;
+---
+<section class="head" style={`--pos:${pos}`} data-head>
+  <Photo name={photo} eager class="head-p" />
+  <div class="wrap head-in">
+    {crumbs.length > 0 && <nav class="crumbs" aria-label="Breadcrumb"><ol>{crumbs.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ol></nav>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

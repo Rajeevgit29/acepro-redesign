@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/Head.astro';
+import Photo from '../components/Photo.astro';
+import { firm } from '../data/site.js';
+const time = [['2009', 'Deepak Sharma founds Sarthi Group'], ['2010', 'Acepro Advisors Private Limited is incorporated in Mumbai'], ['2015', 'SEBI registers AcePro as a portfolio manager'], ['2022', 'AcePro Large Cap is rated three stars in the PMS Bazaar ratings for FY 2021-22']];
+---
+<Base title="About us | AcePro" description="AcePro is the asset management arm of Sarthi Group and a SEBI-registered portfolio manager since 2015.">
+  <Head photo="sealink-gold" pos="50% 40%" title="About us" lead="The asset management arm of Sarthi Group, based in Mumbai." />
+  <section class="sec"><div class="wrap side">
+    <h2>Your needs come first, and fundamentals come next</h2>
+    <div class="prose lead"><p>Acepro Advisors Private Limited was incorporated in 2010 and is a SEBI-registered portfolio manager. Our main aim is to grow our clients’ wealth while keeping to the basics of investing: safety, liquidity and returns.</p><p>The experience of our founder and team, and their knowledge of the markets, let us meet the particular needs of each client. We hold ourselves to high standards of integrity and fairness in every dealing.</p></div>
+  </div></section>
+  <div class="band"><Photo name="bridge-morning" alt="The Bandra-Worli Sea Link in Mumbai on a misty morning" /></div>
+  <section class="sec mist"><div class="wrap side">
+    <h2>How we got here</h2>
+    <dl class="rows time">{time.map(([y, t]) => <div><dt>{y}</dt><dd>{t}</dd></div>)}</dl>
+  </div></section>
+  <section class="sec navy"><div class="wrap side">
+    <h2>What we stand for</h2>
+    <dl class="facts"><div><dt>Value creation</dt><dd>Wealth that grows on sound fundamentals</dd></div><div><dt>Integrity</dt><dd>Fair dealing with every client</dd></div><div><dt>Transparency</dt><dd>Limits, filings and complaints data in the open</dd></div></dl>
+  </div></section>
+  <section class="sec"><div class="wrap side">
+    <h2>Part of Sarthi Group</h2>
+    <div class="prose"><p class="lead">Sarthi is a diversified financial services group. It offers tailored financial solutions to individuals and companies under one roof.</p><p><a class="link" href="https://www.sarthi.in">Visit Sarthi Group</a></p><p class="note">SEBI registration number {firm.sebi}, Portfolio Manager.</p></div>
+  </div></section>
+</Base>

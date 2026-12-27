@@ -1,0 +1,4 @@
+---
+const { name, alt = '', eager = false, class: c = '' } = Astro.props;
+---
+<picture class={c}><source media="(max-width: 700px)" srcset={`/img/${name}-m.webp`} /><img src={`/img/${name}.webp`} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} /></picture>
